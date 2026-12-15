@@ -20,10 +20,10 @@ export const profile = {
 	name: "Tarun Jha",
 	initials: "TJ",
 	title: "Full-stack Software Engineer",
-	location: "New Delhi, India",
+	location: "Bengaluru, India",
 	currentRole: "Software Engineer at Neutrinos",
 	summary:
-		"4 years building products end to end, including 1.5+ years in insurance tech. I specialise in performance: low-latency REST APIs in Node.js and Spring Boot, Redis and client-side caching, and fast React and Angular frontends.",
+		"4 years building products end to end, including 1.5+ years in insurance tech. I specialise in performance: low-latency REST APIs in Node.js, Redis and client-side caching, and fast React and Angular frontends.",
 	/** Phrases cycled by the typewriter in the hero, after "I build …". */
 	focusAreas: [
 		"low-latency REST APIs.",
@@ -35,14 +35,14 @@ export const profile = {
 
 export const about = {
 	paragraphs: [
-		"I'm a full-stack software engineer with 4 years of experience building products end to end, including 1.5+ years in insurance tech. At Neutrinos I own the geyser claims flow for CIB, a South African insurer, from the Node.js/Express.js backend and LLM-based claim-form extraction to the Angular UI.",
-		"My focus is performance: low-latency REST APIs in Node.js/Express.js and Spring Boot, Redis and client-side caching, and fast React/Angular frontends and micro-frontends, backed by MySQL/MongoDB and shipped with Docker and Kubernetes. Before Neutrinos I worked at Guidewire, joined Velsera as a founding engineer, and started my career at GlobalLogic (Hitachi Digital).",
+		"I'm a full-stack software engineer with 4 years of experience building products end to end, including 1.5+ years in insurance tech, where I've built claims platforms: claim intake across call-centre and email channels, LLM-based claim-form extraction, and claim-management UIs.",
+		"My focus is performance: low-latency REST APIs in Node.js/Express.js, Redis and client-side caching, and fast React/Angular frontends. I've worked across micro-frontend architecture with Module Federation, server-driven UI, microservices migrations and AI document extraction, using MySQL/MongoDB, and Docker and Kubernetes with CI/CD.",
 	],
 	facts: [
 		{ label: "Experience", value: "4 years" },
 		{ label: "Domain", value: "Insurance tech, 1.5+ yrs" },
 		{ label: "Currently", value: "Software Engineer, Neutrinos" },
-		{ label: "Based in", value: "New Delhi, India" },
+		{ label: "Based in", value: "Bengaluru, India" },
 	],
 	education: {
 		degree: "B.E., Computer Science",

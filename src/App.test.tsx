@@ -79,10 +79,11 @@ describe("App", () => {
 		const section = document.getElementById("projects")!;
 		const projectCount = () => within(section).getAllByRole("article").length;
 
-		expect(projectCount()).toBe(9);
+		expect(projectCount()).toBe(10);
 
 		await user.click(within(section).getByRole("button", { name: "AI / ML" }));
-		expect(projectCount()).toBe(3);
+		expect(projectCount()).toBe(4);
+		expect(within(section).getAllByRole("heading", { level: 3 })[0].textContent).toBe("AI Resume Analyzer");
 		expect(within(section).getByRole("button", { name: "AI / ML" }).getAttribute("aria-pressed")).toBe("true");
 
 		await user.click(within(section).getByRole("button", { name: "Web" }));

@@ -1,4 +1,5 @@
 import globeImg from "../assets/Images/3d-globe.jpg";
+import resumeAnalyzerImg from "../assets/Images/ai-resume-analyzer.jpg";
 import attendanceImg from "../assets/Images/attendenceSys.jpg";
 import resumeBuilderImg from "../assets/Images/cveditor.jpeg";
 import expenseTrackerImg from "../assets/Images/guy_comp.jpg";
@@ -80,6 +81,16 @@ export const projects: Project[] = [
 		tech: ["HTML5", "CSS", "JavaScript", "Bootstrap"],
 		repo: "https://github.com/dreamJarvis/ExpenseTracker",
 		live: "https://dreamjarvis.github.io/ExpenseTracker/",
+	},
+	{
+		title: "AI Resume Analyzer",
+		description:
+			"Upload a PDF resume with the target job title and description to get an ATS score and AI feedback on tone, content, structure and skills. Analysis is powered by Claude through Puter.js.",
+		category: "ai-ml",
+		image: resumeAnalyzerImg,
+		tech: ["React", "TypeScript", "React Router", "Tailwind CSS", "Zustand", "Puter.js", "Claude AI"],
+		repo: "https://github.com/dreamJarvis/ai-resume-analyzer",
+		live: "https://resume-ai-analyser-2-8cspr.puter.site/",
 	},
 	{
 		title: "Speech Recognition Using NLP",
