@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<title>Redirecting…</title>
+		<script>
+			// GitHub Pages serves this file for unknown URLs. The old site had separate
+			// pages (/about, /experience, /projects, /contact); send those links to the
+			// matching section of the new single-page site instead of a dead end.
+			(function () {
+				var base = "/portfolio-react/";
+				var sections = ["about", "experience", "skills", "projects", "contact"];
+				var last = window.location.pathname.replace(/\/+$/, "").split("/").pop();
+				var hash = sections.indexOf(last) !== -1 ? "#" + last : "";
+				window.location.replace(base + hash);
+			})();
+		</script>
+	</head>
+	<body>
+		<p>Page not found. <a href="/portfolio-react/">Go to the portfolio</a>.</p>
+	</body>
+</html>

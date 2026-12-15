@@ -1,46 +1,42 @@
-# Getting Started with Create React App
+# Tarun Jha — Portfolio
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Personal portfolio site: **https://dreamjarvis.github.io/portfolio-react/**
 
-## Available Scripts
+Built with React 19, TypeScript and Vite. It's a single responsive page with Hero, About, Experience, Skills, Projects and Contact sections.
 
-In the project directory, you can run:
+## Requirements
 
-### `npm start`
+Node.js **20.19 or newer** (Node 22 or 24 LTS recommended).
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+## Scripts
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+| Command              | What it does                                              |
+| -------------------- | --------------------------------------------------------- |
+| `npm install`        | Install dependencies                                      |
+| `npm run dev`        | Start the dev server at http://localhost:5173/portfolio-react/ |
+| `npm run build`      | Type-check and build the site into `dist/`                |
+| `npm run preview`    | Serve the production build locally                        |
+| `npm test`           | Run the test suite (Vitest + Testing Library)             |
+| `npm run lint`       | Lint with ESLint                                          |
+| `npm run deploy`     | Build and publish `dist/` to the `gh-pages` branch        |
 
-### `npm test`
+## Updating content
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+All text lives in `src/data/`, so content changes don't touch components:
 
-### `npm run build`
+- `profile.ts`: name, headline, summary, About text, education, social links and the contact email
+- `experience.ts`: work history (wrap text in `**double asterisks**` to bold it)
+- `skills.ts`: skill groups
+- `projects.ts`: project cards and their links
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Contact form
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+The form sends enquiries to the email in `CONTACT_EMAIL` (`src/data/profile.ts`) through [FormSubmit](https://formsubmit.co). It needs no backend or API key.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+**One-time activation:** after deploying, send one test message from the live site. FormSubmit emails an **"Activate Form"** link to that address, and messages are delivered once you click it. The activation email also gives you a random alias; paste it into `CONTACT_FORM_ID` to keep your address out of the page source.
 
-### `npm run eject`
+If sending fails, visitors see an error with a direct `mailto:` link, so no enquiry is lost.
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+## Deploying
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
+`npm run deploy` builds the site and pushes `dist/` to the `gh-pages` branch. GitHub Pages must be set to serve from that branch (repo **Settings → Pages**). Links to the old page URLs (`/about`, `/experience`, …) redirect to the matching section through `public/404.html`.

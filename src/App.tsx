@@ -1,44 +1,28 @@
-/** @format */
+import About from "./components/About";
+import Contact from "./components/Contact";
+import Experience from "./components/Experience";
+import Footer from "./components/Footer";
+import Header from "./components/Header";
+import Hero from "./components/Hero";
+import Projects from "./components/Projects";
+import Skills from "./components/Skills";
 
-import { Box } from "@material-ui/core";
-import { Route, Switch, BrowserRouter } from "react-router-dom";
-
-import "./App.css";
-
-import About from "./Pages/about";
-import Contact from "./Pages/contact";
-import Home from "./Pages/home";
-import Projects from "./Pages/projects";
-import Experience from "./Pages/experience";
-import SideBar from "./utils/sideBar";
-
-function App() {
+export default function App() {
 	return (
-		<Box>
-			<BrowserRouter>
-				<SideBar />
-				<Switch>
-					<Route exact path='/portfolio-react' component={Home} />
-					<Route exact path='/portfolio-react/about' component={About} />
-					<Route
-						exact
-						path='/portfolio-react/experience'
-						component={Experience}
-					/>
-					<Route exact path='/portfolio-react/projects' component={Projects} />
-					<Route
-						exact
-						path='/portfolio-react/projects/contact'
-						component={Contact}
-					/>
-					<Route exact path='/' component={Home} />
-					<Route exact path='/about' component={About} />
-					<Route exact path='/experience' component={Experience} />
-					<Route exact path='/projects' component={Projects} />
-					<Route exact path='/contact' component={Contact} />
-				</Switch>
-			</BrowserRouter>
-		</Box>
+		<>
+			<a className="skip-link" href="#main">
+				Skip to content
+			</a>
+			<Header />
+			<main id="main" tabIndex={-1}>
+				<Hero />
+				<About />
+				<Experience />
+				<Skills />
+				<Projects />
+				<Contact />
+			</main>
+			<Footer />
+		</>
 	);
 }
-export default App;
