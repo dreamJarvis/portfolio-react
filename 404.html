@@ -1,34 +1,22 @@
-<!DOCTYPE html>
-<html>
-
-<head>
-   <meta charset="utf-8">
-   <title>Portfolio</title>
-   <script type="text/javascript">
-      // Single Page Apps for GitHub Pages
-      // https://github.com/rafgraph/spa-github-pages
-      // This script takes the current URL and converts it into
-      // the URL you would get if you were routing with traditional routing.
-      //
-      // So effectively what we're doing is hijacking the 404 response
-      // and serving the index.html file and letting
-      // list.js handle the routing there.
-      var pathSegmentsToKeep = 1;
-
-      var l = window.location;
-      l.replace(
-         l.protocol + '//' + l.hostname + (l.port ? ':' + l.port : '') +
-         l.pathname.split('/').slice(0, 1 + pathSegmentsToKeep).join('/') + '/?/' +
-         l.pathname.slice(1).split('/').slice(pathSegmentsToKeep).join('/')
-            .replace(/&/g, '~and~') +
-         (l.search ? '&' + l.search.slice(1).replace(/&/g, '~and~') : '') +
-         l.hash
-      );
-
-   </script>
-</head>
-
-<body>
-</body>
-
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<title>Redirecting…</title>
+		<script>
+			// GitHub Pages serves this file for unknown URLs. The old site had separate
+			// pages (/about, /experience, /projects, /contact); send those links to the
+			// matching section of the new single-page site instead of a dead end.
+			(function () {
+				var base = "/portfolio-react/";
+				var sections = ["about", "experience", "skills", "projects", "contact"];
+				var last = window.location.pathname.replace(/\/+$/, "").split("/").pop();
+				var hash = sections.indexOf(last) !== -1 ? "#" + last : "";
+				window.location.replace(base + hash);
+			})();
+		</script>
+	</head>
+	<body>
+		<p>Page not found. <a href="/portfolio-react/">Go to the portfolio</a>.</p>
+	</body>
 </html>
