@@ -31,9 +31,11 @@ All text lives in `src/data/`, so content changes don't touch components:
 
 ## Contact form
 
-The form sends enquiries to the email in `CONTACT_EMAIL` (`src/data/profile.ts`) through [FormSubmit](https://formsubmit.co). It needs no backend or API key.
+The form sends enquiries through [Web3Forms](https://web3forms.com), with no backend needed. Messages go to the email address the access key was created for.
 
-**One-time activation:** after deploying, send one test message from the live site. FormSubmit emails an **"Activate Form"** link to that address, and messages are delivered once you click it. The activation email also gives you a random alias; paste it into `CONTACT_FORM_ID` to keep your address out of the page source.
+**Setup:** on web3forms.com, enter your email to create an access key (no account needed; the key arrives by email). Paste it into `WEB3FORMS_ACCESS_KEY` in `src/data/profile.ts`. The key is meant to be public, so it's fine in front-end code.
+
+FormSubmit was used before but was replaced, because security software such as Seqrite blocks `formsubmit.co` as a phishing site.
 
 If sending fails, visitors see an error with a direct `mailto:` link, so no enquiry is lost.
 

@@ -3,18 +3,16 @@ import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
 import { FiMail } from "react-icons/fi";
 import { SiLeetcode } from "react-icons/si";
 
-/**
- * Where contact-form enquiries are delivered (via FormSubmit, see src/lib/contact.ts)
- * and the address shown on the page.
- */
+/** The address shown on the page and used for the mailto fallback. */
 export const CONTACT_EMAIL = "tarunjha3799@gmail.com";
 
 /**
- * FormSubmit form id. It is your email address until you activate the form; the
- * activation email also gives you a random alias you can paste here instead, so
- * your address isn't readable in the page source.
+ * Web3Forms access key for the contact form (see src/lib/contact.ts). Messages go
+ * to the email address the key was created for. Get one free, without an account,
+ * at https://web3forms.com (enter your email, the key arrives by email).
+ * The key is meant to be public, so it's safe to keep in front-end code.
  */
-export const CONTACT_FORM_ID = CONTACT_EMAIL;
+export const WEB3FORMS_ACCESS_KEY = "d3200599-8e75-41e4-a53a-744ddb6da949";
 
 export const profile = {
 	name: "Tarun Jha",

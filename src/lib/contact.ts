@@ -1,13 +1,13 @@
-import { CONTACT_FORM_ID } from "../data/profile";
+import { WEB3FORMS_ACCESS_KEY } from "../data/profile";
 
 /**
- * Contact-form delivery through FormSubmit (https://formsubmit.co), which forwards
- * each submission to the owner's inbox without a backend or API key.
+ * Contact-form delivery through Web3Forms (https://web3forms.com), which emails
+ * each submission to the address the access key was created for. No backend needed.
  *
- * First use: the first message sent triggers an "Activate Form" email to the
- * address in CONTACT_FORM_ID. Messages are delivered once that link is clicked.
+ * (FormSubmit was used before, but security software such as Seqrite blocks
+ * formsubmit.co as a phishing site, so messages never left the browser.)
  */
-export const CONTACT_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_FORM_ID}`;
+export const CONTACT_ENDPOINT = "https://api.web3forms.com/submit";
 
 export interface Enquiry {
 	name: string;
@@ -40,12 +40,17 @@ export function validateEnquiry({ name, email, message }: Enquiry): EnquiryError
 	return errors;
 }
 
-interface FormSubmitResponse {
-	success?: boolean | string;
+interface Web3FormsResponse {
+	success?: boolean;
 	message?: string;
+	body?: { message?: string };
 }
 
 export async function sendEnquiry(enquiry: Enquiry, timeoutMs = 15000): Promise<void> {
+	if (!WEB3FORMS_ACCESS_KEY) {
+		throw new Error("Contact form is not configured: set WEB3FORMS_ACCESS_KEY in src/data/profile.ts");
+	}
+
 	const name = enquiry.name.trim();
 	const email = enquiry.email.trim();
 	const message = enquiry.message.trim();
@@ -58,27 +63,28 @@ export async function sendEnquiry(enquiry: Enquiry, timeoutMs = 15000): Promise<
 			method: "POST",
 			headers: { "Content-Type": "application/json", Accept: "application/json" },
 			body: JSON.stringify({
+				access_key: WEB3FORMS_ACCESS_KEY,
 				name,
 				email,
 				message,
-				_subject: `Portfolio enquiry from ${name}`,
-				_replyto: email,
-				_template: "table",
+				subject: `Portfolio enquiry from ${name}`,
+				from_name: "Portfolio contact form",
+				replyto: email,
 			}),
 			signal: controller.signal,
 		});
 
-		let data: FormSubmitResponse = {};
+		let data: Web3FormsResponse = {};
 		try {
-			data = (await response.json()) as FormSubmitResponse;
+			data = (await response.json()) as Web3FormsResponse;
 		} catch {
 			// Non-JSON body; fall through to the status check below.
 		}
 
-		// FormSubmit reports success as the string "true".
-		const succeeded = response.ok && (data.success === true || data.success === "true");
-		if (!succeeded) {
-			throw new Error(data.message || `Contact form request failed with status ${response.status}`);
+		if (!response.ok || data.success !== true) {
+			throw new Error(
+				data.message || data.body?.message || `Contact form request failed with status ${response.status}`,
+			);
 		}
 	} finally {
 		clearTimeout(timer);
