@@ -29,13 +29,13 @@ export const projectCategories: { id: ProjectCategory | "all"; label: string }[]
 
 export const projects: Project[] = [
 	{
-		title: "Social Media App",
-		description: "A full-stack social media app with complete create, read, update and delete functionality.",
+		title: "Pingle : Social Media App",
+		description: "A full-stack social media app for introverts.",
 		category: "web",
 		image: socialMediaImg,
 		tech: ["React", "Material UI", "GraphQL", "Express.js"],
 		repo: "https://github.com/dreamJarvis/social-media-app",
-		live: "https://60c7537058656a0007667159--tender-kirch-792db0.netlify.app/",
+		live: "https://pingle-j61y.onrender.com/login",
 	},
 	{
 		title: "Resume Builder",
