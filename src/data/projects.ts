@@ -44,7 +44,7 @@ export const projects: Project[] = [
 		image: resumeBuilderImg,
 		tech: ["React", "Redux", "Tailwind CSS"],
 		repo: "https://github.com/dreamJarvis/resume-editor",
-		live: "https://dreamjarvis.github.io/resume-editor/",
+		live: "https://dreamjarvis.github.io/resume-editor/login",
 	},
 	{
 		title: "3D Map Renderer",
